@@ -22,9 +22,14 @@ import Testimonials from "./components/Testimonials.jsx";
 import Blog from "./components/Blog.jsx";
 import { Footer, FloatingChat } from "./components/Footer.jsx";
 
+const MLMPlansPage = lazy(() => import("./components/MLMPlansPage.jsx"));
 const ServicesPage = lazy(() => import("./components/ServicesPage.jsx"));
 const LiveDemoPage = lazy(() => import("./components/LiveDemoPage.jsx"));
 const PricingPage = lazy(() => import("./components/PricingPage.jsx"));
+const IntegrationsPage = lazy(() => import("./components/IntegrationsPage.jsx"));
+const FaqPage = lazy(() => import("./components/FaqPage.jsx"));
+const BlogPage = lazy(() => import("./components/BlogPage.jsx"));
+const ContactPage = lazy(() => import("./components/ContactPage.jsx"));
 const AdminPanel = lazy(() => import("./components/AdminPanel.jsx"));
 const DemoModal = lazy(() => import("./components/DemoModal.jsx"));
 
@@ -128,12 +133,22 @@ export default function App() {
       <Navbar page={page} onNavigate={navigate} />
       <main>
         <Suspense fallback={<RouteFallback />}>
-          {page === "services" ? (
+          {page === "plans" ? (
+            <MLMPlansPage onGoHome={(hash) => navigate("home", hash)} />
+          ) : page === "services" ? (
             <ServicesPage onGoHome={(hash) => navigate("home", hash)} />
           ) : page === "demo" ? (
             <LiveDemoPage onGoHome={(hash) => navigate("home", hash)} />
           ) : page === "pricing" ? (
             <PricingPage onGoHome={(hash) => navigate("home", hash)} />
+          ) : page === "integrations" ? (
+            <IntegrationsPage onGoHome={(hash) => navigate("home", hash)} />
+          ) : page === "faq" ? (
+            <FaqPage onGoHome={(hash) => navigate("home", hash)} />
+          ) : page === "blog" ? (
+            <BlogPage onGoHome={(hash) => navigate("home", hash)} />
+          ) : page === "contact" ? (
+            <ContactPage onGoHome={(hash) => navigate("home", hash)} />
           ) : (
             <>
               {s.hero !== false && <Hero />}

@@ -16,32 +16,22 @@ export default function Navbar({ page, onNavigate }) {
     setScrolled(y > 20);
   });
 
+  const pageMap = {
+    Home: "home",
+    "MLM Plans": "plans",
+    Services: "services",
+    "Live Demo": "demo",
+    Pricing: "pricing",
+    Integrations: "integrations",
+    FAQ: "faq",
+    Blog: "blog",
+    Contact: "contact",
+  };
+
   const handleLink = (e, l) => {
-    if (l.label === "Services") {
-      e.preventDefault();
-      setOpen(false);
-      onNavigate("services");
-      return;
-    }
-    if (l.label === "Live Demo") {
-      e.preventDefault();
-      setOpen(false);
-      onNavigate("demo");
-      return;
-    }
-    if (l.label === "Pricing") {
-      e.preventDefault();
-      setOpen(false);
-      onNavigate("pricing");
-      return;
-    }
-    if (page !== "home") {
-      e.preventDefault();
-      setOpen(false);
-      onNavigate("home", l.href);
-      return;
-    }
+    e.preventDefault();
     setOpen(false);
+    onNavigate(pageMap[l.label] || "home");
   };
 
   return (
@@ -61,7 +51,7 @@ export default function Navbar({ page, onNavigate }) {
             <li key={l.label}>
               <a
                 href={l.href}
-                className={(l.label === "Services" && page === "services") || (l.label === "Live Demo" && page === "demo") || (l.label === "Pricing" && page === "pricing") ? "nav-active" : ""}
+                className={page === pageMap[l.label] ? "nav-active" : ""}
                 onClick={(e) => handleLink(e, l)}
               >
                 {l.label}

@@ -551,6 +551,13 @@ tbody tr:hover { background: #fff1e8; }
 .demo-popup-ok h4 { font-size: 1.3rem; color: var(--black); }
 .demo-popup-ok p { color: var(--muted); font-size: 0.92rem; max-width: 380px; }
 
+.cnt-list { display: grid; gap: 12px; }
+.cnt-item { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); transition: border-color .2s; }
+.cnt-item:hover { border-color: var(--orange); }
+.cnt-item span { width: 40px; height: 40px; border-radius: 10px; background: rgba(242, 107, 29, 0.12); color: var(--orange); display: grid; place-items: center; flex: none; font-size: 1rem; }
+.cnt-item small { display: block; font-size: 0.74rem; color: var(--muted); }
+.cnt-item b { font-size: 0.92rem; color: var(--black); word-break: break-word; }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
