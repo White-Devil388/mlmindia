@@ -11,7 +11,7 @@ import Magnet from "./anim/Magnet.jsx";
 import SpotlightCard from "./anim/SpotlightCard.jsx";
 import { Stagger, StaggerItem } from "./anim/Stagger.jsx";
 import PlanDiagram from "./PlanDiagram.jsx";
-import { openDemoModal } from "./DemoModal.jsx";
+import { openDemoModal } from "../utils/demoActions.js";
 import usePagination from "../hooks/usePagination.js";
 import { planCards, services, addOns } from "../data/content.js";
 

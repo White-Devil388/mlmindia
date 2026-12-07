@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { FaPlayCircle, FaArrowRight } from "react-icons/fa";
 import { useSiteConfig } from "../data/siteConfig.js";
-import { openDemoModal } from "./DemoModal.jsx";
+import { openDemoModal } from "../utils/demoActions.js";
 import Reveal from "./anim/Reveal.jsx";
 import Magnet from "./anim/Magnet.jsx";
 

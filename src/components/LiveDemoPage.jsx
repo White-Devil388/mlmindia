@@ -6,7 +6,7 @@ import {
 } from "react-icons/fa";
 import Reveal from "./anim/Reveal.jsx";
 import Magnet from "./anim/Magnet.jsx";
-import { openDemoModal } from "./DemoModal.jsx";
+import { openDemoModal } from "../utils/demoActions.js";
 import useInfiniteScroll from "../hooks/useInfiniteScroll.js";
 import { liveDemos, site } from "../data/content.js";
 

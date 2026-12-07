@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import Section from "./Section.jsx";
 import Reveal from "./anim/Reveal.jsx";
 import { plans } from "../data/content.js";
-import { openDemoModal } from "./DemoModal.jsx";
+import { openDemoModal } from "../utils/demoActions.js";
 
 export default function PlansTable() {
   return (

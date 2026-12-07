@@ -6,7 +6,7 @@ import CountUp from "./anim/CountUp.jsx";
 import Parallax from "./anim/Parallax.jsx";
 import { Stagger, StaggerItem } from "./anim/Stagger.jsx";
 import { useSiteConfig } from "../data/siteConfig.js";
-import { openDemoModal } from "./DemoModal.jsx";
+import { openDemoModal } from "../utils/demoActions.js";
 
 export function Stats() {
   const { stats, rating } = useSiteConfig();

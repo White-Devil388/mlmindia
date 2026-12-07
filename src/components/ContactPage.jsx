@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaArrowLeft, FaPhoneAlt, FaEnvelope, FaGlobe, FaMapMarkerAlt, FaWhatsapp, FaCheckCircle } from "react-icons/fa";
 import { useSiteConfig } from "../data/siteConfig.js";
-import { saveLead } from "./DemoModal.jsx";
+import { saveLead } from "../utils/demoActions.js";
 
 export default function ContactPage({ onGoHome }) {
   const { site } = useSiteConfig();

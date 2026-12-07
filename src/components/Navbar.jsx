@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { navLinks } from "../data/content.js";
-import { openDemoModal } from "./DemoModal.jsx";
+import { openDemoModal } from "../utils/demoActions.js";
 import Magnet from "./anim/Magnet.jsx";
 
 export default function Navbar({ page, onNavigate }) {

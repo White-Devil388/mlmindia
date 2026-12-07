@@ -5,7 +5,7 @@ import Reveal from "./anim/Reveal.jsx";
 import Magnet from "./anim/Magnet.jsx";
 import { pricingFaqs } from "../data/content.js";
 import { useSiteConfig } from "../data/siteConfig.js";
-import { openDemoModal } from "./DemoModal.jsx";
+import { openDemoModal } from "../utils/demoActions.js";
 
 export default function PricingPage({ onGoHome }) {
   const [openFaq, setOpenFaq] = useState(0);

@@ -9,7 +9,7 @@ import Parallax from "./anim/Parallax.jsx";
 import ScrollText from "./anim/ScrollText.jsx";
 import { features, whyBest, stories, whyChoose } from "../data/content.js";
 import { useSiteConfig } from "../data/siteConfig.js";
-import { openDemoModal } from "./DemoModal.jsx";
+import { openDemoModal } from "../utils/demoActions.js";
 
 const Tick = () => <Fa.FaCheckCircle />;
 

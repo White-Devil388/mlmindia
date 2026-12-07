@@ -3,7 +3,7 @@ import { FaArrowLeft, FaExternalLinkAlt, FaArrowRight } from "react-icons/fa";
 import Reveal from "./anim/Reveal.jsx";
 import Magnet from "./anim/Magnet.jsx";
 import Faq from "./Faq.jsx";
-import { openDemoModal } from "./DemoModal.jsx";
+import { openDemoModal } from "../utils/demoActions.js";
 import { servicesPageList } from "../data/content.js";
 
 export default function ServicesPage({ onGoHome }) {

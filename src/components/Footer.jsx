@@ -6,7 +6,7 @@ import Marquee from "./anim/Marquee.jsx";
 import { Stagger, StaggerItem } from "./anim/Stagger.jsx";
 import { footerCols, marqueeWords } from "../data/content.js";
 import { useSiteConfig } from "../data/siteConfig.js";
-import { saveLead } from "./DemoModal.jsx";
+import { saveLead } from "../utils/demoActions.js";
 
 export function Footer({ onNavigate }) {
   const [sent, setSent] = useState(false);
