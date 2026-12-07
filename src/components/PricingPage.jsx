@@ -63,9 +63,13 @@ export default function PricingPage({ onGoHome }) {
                 </ul>
 
                 <div className="price-foot">
-                  <a href="#contact" className={`btn ${p.featured ? "btn-primary" : "btn-outline"} price-btn`}>
+                  <button
+                    type="button"
+                    className={`btn ${p.featured ? "btn-primary" : "btn-outline"} price-btn`}
+                    onClick={() => openDemoModal(`${p.name} (${p.price})`)}
+                  >
                     Get Started <FaArrowRight style={{ fontSize: "0.78rem" }} />
-                  </a>
+                  </button>
                 </div>
               </motion.div>
             ))}
