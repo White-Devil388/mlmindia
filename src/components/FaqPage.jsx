@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa";
+import Breadcrumb from "./Breadcrumb.jsx";
 import Faq from "./Faq.jsx";
 import { CtaBanner } from "./CardGrids.jsx";
 
@@ -11,6 +12,7 @@ export default function FaqPage({ onGoHome }) {
           <button type="button" className="svc-back" onClick={() => onGoHome("#home")}>
             <FaArrowLeft /> Back to Home
           </button>
+          <Breadcrumb current="FAQ" onGoHome={onGoHome} />
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

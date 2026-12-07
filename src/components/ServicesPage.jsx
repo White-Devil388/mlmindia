@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { FaArrowLeft, FaExternalLinkAlt, FaArrowRight } from "react-icons/fa";
 import Reveal from "./anim/Reveal.jsx";
 import Magnet from "./anim/Magnet.jsx";
+import Breadcrumb from "./Breadcrumb.jsx";
 import Faq from "./Faq.jsx";
 import { openDemoModal } from "../utils/demoActions.js";
 import { servicesPageList } from "../data/content.js";
@@ -14,6 +15,7 @@ export default function ServicesPage({ onGoHome }) {
           <button type="button" className="svc-back" onClick={() => onGoHome("#home")}>
             <FaArrowLeft /> Back to Home
           </button>
+          <Breadcrumb current="Services" onGoHome={onGoHome} />
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

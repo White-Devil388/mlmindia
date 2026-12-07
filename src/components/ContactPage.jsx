@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaArrowLeft, FaPhoneAlt, FaEnvelope, FaGlobe, FaMapMarkerAlt, FaWhatsapp, FaCheckCircle } from "react-icons/fa";
 import { useSiteConfig } from "../data/siteConfig.js";
+import Breadcrumb from "./Breadcrumb.jsx";
 import { saveLead } from "../utils/demoActions.js";
 
 export default function ContactPage({ onGoHome }) {
@@ -31,6 +32,7 @@ export default function ContactPage({ onGoHome }) {
           <button type="button" className="svc-back" onClick={() => onGoHome("#home")}>
             <FaArrowLeft /> Back to Home
           </button>
+          <Breadcrumb current="Contact" onGoHome={onGoHome} />
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

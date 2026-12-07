@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FaArrowLeft, FaCheckCircle, FaPhoneAlt, FaArrowRight } from "react-icons/fa";
 import Reveal from "./anim/Reveal.jsx";
 import Magnet from "./anim/Magnet.jsx";
+import Breadcrumb from "./Breadcrumb.jsx";
 import { pricingFaqs } from "../data/content.js";
 import { useSiteConfig } from "../data/siteConfig.js";
 import { openDemoModal } from "../utils/demoActions.js";
@@ -18,6 +19,7 @@ export default function PricingPage({ onGoHome }) {
           <button type="button" className="svc-back" onClick={() => onGoHome("#home")}>
             <FaArrowLeft /> Back to Home
           </button>
+          <Breadcrumb current="Pricing" onGoHome={onGoHome} />
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
