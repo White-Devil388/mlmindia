@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FaCogs, FaChartLine, FaMobileAlt, FaCheck, FaCheckCircle, FaTimes,
@@ -49,15 +49,23 @@ const planIcons = {
 
 export function PlanCards() {
   const [selected, setSelected] = useState(null);
+  const openPlan = useCallback((p) => setSelected(p), []);
+  const closePlan = useCallback(() => setSelected(null), []);
+  const requestPlanDemo = useCallback(() => {
+    if (!selected) return;
+    const name = selected.title;
+    setSelected(null);
+    openDemoModal(name);
+  }, [selected]);
 
   useEffect(() => {
     if (!selected) return;
     const onKey = (e) => {
-      if (e.key === "Escape") setSelected(null);
+      if (e.key === "Escape") closePlan();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [selected]);
+  }, [selected, closePlan]);
 
   const SelectedIcon = selected ? planIcons[selected.type] || FaProjectDiagram : null;
 
@@ -75,7 +83,7 @@ export function PlanCards() {
                 </div>
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
-                <button type="button" className="link plan-link plan-btn" onClick={() => setSelected(c)}>
+                <button type="button" className="link plan-link plan-btn" onClick={() => openPlan(c)}>
                   View Details →
                 </button>
               </SpotlightCard>
@@ -150,17 +158,13 @@ export function PlanCards() {
               </div>
 
               <div className="plan-modal-foot">
-                <button type="button" className="btn btn-outline btn-sm" onClick={() => setSelected(null)}>
+                <button type="button" className="btn btn-outline btn-sm" onClick={closePlan}>
                   Close
                 </button>
                 <button
                   type="button"
                   className="btn btn-primary"
-                  onClick={() => {
-                    const name = selected.title;
-                    setSelected(null);
-                    openDemoModal(name);
-                  }}
+                  onClick={requestPlanDemo}
                 >
                   Request {selected.title} Demo
                 </button>

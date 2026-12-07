@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { FaPlus, FaTrash, FaSave, FaUpload, FaCheckCircle, FaExternalLinkAlt } from "react-icons/fa";
 import { loadSiteConfig, saveSiteConfig } from "../data/siteConfig.js";
 
@@ -6,21 +6,21 @@ export default function ClientsManager() {
   const [clients, setClients] = useState(() => loadSiteConfig().clients);
   const [saved, setSaved] = useState(false);
 
-  const persist = (nextClients) => {
+  const persist = useCallback((nextClients) => {
     const cfg = loadSiteConfig();
     saveSiteConfig({ ...cfg, clients: nextClients });
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
-  };
+  }, []);
 
-  const handleSave = (e) => {
+  const handleSave = useCallback((e) => {
     e.preventDefault();
     persist(clients);
-  };
+  }, [clients, persist]);
 
-  const updateItem = (idx, field, value) => {
+  const updateItem = useCallback((idx, field, value) => {
     setClients((prev) => prev.map((c, i) => (i === idx ? { ...c, [field]: value } : c)));
-  };
+  }, []);
 
   const handleUpload = (idx, file) => {
     if (!file) return;
