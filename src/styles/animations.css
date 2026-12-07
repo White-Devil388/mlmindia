@@ -29,7 +29,7 @@ body.lock { overflow: hidden; }
 .nav ul.d-links a::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: var(--orange); transform: scaleX(0); transform-origin: right; transition: transform .35s; }
 .nav ul.d-links a:hover::after { transform: scaleX(1); transform-origin: left; }
 .nav ul.m-menu { display: none; }
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .nav ul.m-menu { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: #fff; padding: 0 6%; gap: 0; overflow: hidden; border-bottom: 1px solid var(--border); }
   .nav ul.m-menu a { display: block; padding: 12px 0; }
 }
@@ -404,7 +404,25 @@ tbody tr:hover { background: #fff1e8; }
 .hero-video { width: 100%; height: auto; display: block; object-fit: cover; border-radius: 28px; mix-blend-mode: multiply; filter: contrast(1.04) brightness(1.02); -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 55%, transparent 98%); mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 55%, transparent 98%); }
 
 @media (max-width: 960px) {
-  .hero-in-clean { grid-template-columns: 1fr; }
+  .hero-in-clean { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 600px) {
+  .hero.hero-clean { padding: 36px 0 36px; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+  .chain { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .blk { width: 88px; padding: 10px 6px; font-size: 0.72rem; }
+  .link-ln { width: 18px; }
+  .lap-base { width: 100%; margin-left: 0; }
+  .demo-cta-box { padding: 24px 18px; margin-top: 36px; }
+  .demo-cta-actions { width: 100%; min-width: 0; }
+  .svc-hero { padding: 48px 0 42px; }
+  .svc-rows { gap: 40px; }
+  .plan-modal-head, .plan-modal-body, .plan-modal-foot, .demo-popup-form { padding: 16px 18px; }
+  .demo-popup { max-height: 92vh; overflow-y: auto; }
+  .adm-main { padding: 18px 14px; }
+  .adm-card { padding: 16px; }
+  .adm-kpis { grid-template-columns: 1fr; }
+  .ws-head { padding: 12px 14px; }
 }
 
 .why-img-card { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--black); }

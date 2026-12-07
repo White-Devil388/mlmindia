@@ -106,7 +106,7 @@ export default function LiveDemoPage({ onGoHome }) {
                 <div className="demo-thumb">
                   <img src={d.img} alt={d.title} loading="lazy" />
                   <span className="demo-cat-tag">{d.category}</span>
-                  <div className="demo-thumb-title">{d.title}</div>
+                  <h3 className="demo-thumb-title">{d.title}</h3>
                 </div>
 
                 <div className="demo-panels">
