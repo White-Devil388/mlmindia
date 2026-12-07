@@ -8,7 +8,7 @@ import { footerCols, marqueeWords } from "../data/content.js";
 import { useSiteConfig } from "../data/siteConfig.js";
 import { saveLead } from "./DemoModal.jsx";
 
-export function Footer() {
+export function Footer({ onNavigate }) {
   const [sent, setSent] = useState(false);
   const { site, cities } = useSiteConfig();
   const submit = (e) => {
@@ -88,34 +88,49 @@ export function Footer() {
 
         <Stagger className="f-cols" gap={0.1}>
           {Object.entries(footerCols).map(([h, items]) => {
-            const hrefMap = {
-              "About Us": "#home",
-              "Contact Us": "#contact",
-              Careers: "#contact",
-              "Privacy Policy": "#contact",
-              "Terms & Conditions": "#contact",
-              "MLM Software": "#services",
-              "MLM Consulting": "#services",
-              "MLM Website Development": "#services",
-              "MLM App Development": "#services",
-              "Binary MLM": "#plans",
-              "Matrix MLM": "#plans",
-              "Unilevel MLM": "#plans",
-              "Board MLM": "#plans",
-              "Investment MLM": "#plans",
-              Demo: "#plans",
-              Blog: "#blog",
-              FAQ: "#faq",
-              "Add-Ons": "#addons",
+            const routeMap = {
+              "About Us": { page: "home", href: "/" },
+              "Contact Us": { page: "contact", href: "/contact" },
+              Careers: { page: "contact", href: "/contact" },
+              "Privacy Policy": { page: "contact", href: "/contact" },
+              "Terms & Conditions": { page: "contact", href: "/contact" },
+              "MLM Software": { page: "services", href: "/services" },
+              "MLM Consulting": { page: "services", href: "/services" },
+              "MLM Website Development": { page: "services", href: "/services" },
+              "MLM App Development": { page: "services", href: "/services" },
+              "Binary MLM": { page: "plans", href: "/mlm-plans" },
+              "Matrix MLM": { page: "plans", href: "/mlm-plans" },
+              "Unilevel MLM": { page: "plans", href: "/mlm-plans" },
+              "Board MLM": { page: "plans", href: "/mlm-plans" },
+              "Investment MLM": { page: "plans", href: "/mlm-plans" },
+              Demo: { page: "demo", href: "/live-demo" },
+              Blog: { page: "blog", href: "/blog" },
+              FAQ: { page: "faq", href: "/faq" },
+              "Add-Ons": { page: "pricing", href: "/pricing" },
             };
             return (
               <StaggerItem key={h}>
                 <nav aria-label={h}>
                   <h4>{h}</h4>
                   <ul>
-                    {items.map((i) => (
-                      <li key={i}><a href={hrefMap[i] || "#home"}>{i}</a></li>
-                    ))}
+                    {items.map((i) => {
+                      const target = routeMap[i] || { page: "home", href: "/" };
+                      return (
+                        <li key={i}>
+                          <a
+                            href={target.href}
+                            onClick={(e) => {
+                              if (onNavigate) {
+                                e.preventDefault();
+                                onNavigate(target.page);
+                              }
+                            }}
+                          >
+                            {i}
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </nav>
               </StaggerItem>

@@ -53,6 +53,8 @@ export default function Hero() {
             <video
               className="hero-video"
               src="/videos/hero-network.mp4"
+              aria-label="MLM INDIA Network Marketing Software Animation"
+              preload="metadata"
               autoPlay
               loop
               muted

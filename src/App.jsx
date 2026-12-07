@@ -199,7 +199,7 @@ export default function App() {
           )}
         </Suspense>
       </main>
-      <Footer />
+      <Footer onNavigate={navigate} />
       {s.floatingChat !== false && <FloatingChat />}
       <Suspense fallback={null}>
         <DemoModal />

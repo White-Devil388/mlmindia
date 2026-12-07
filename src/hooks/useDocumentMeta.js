@@ -75,5 +75,26 @@ export default function useDocumentMeta(page, isAdmin) {
     setMeta('meta[property="og:description"]', "content", info.desc);
     setMeta('meta[name="twitter:title"]', "content", info.title);
     setMeta('meta[name="twitter:description"]', "content", info.desc);
+
+    let ldEl = document.getElementById("dynamic-breadcrumb-ld");
+    if (info.path === "/") {
+      if (ldEl) ldEl.remove();
+      return;
+    }
+    if (!ldEl) {
+      ldEl = document.createElement("script");
+      ldEl.id = "dynamic-breadcrumb-ld";
+      ldEl.type = "application/ld+json";
+      document.head.appendChild(ldEl);
+    }
+    const label = info.title.split("|")[0].trim();
+    ldEl.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
+        { "@type": "ListItem", position: 2, name: label, item: canonicalUrl },
+      ],
+    });
   }, [page, isAdmin]);
 }
