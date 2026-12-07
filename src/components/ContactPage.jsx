@@ -36,7 +36,7 @@ export default function ContactPage({ onGoHome }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            Contact Us
+            Contact Us<span className="sr-only"> - MLM INDIA Software Company</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}

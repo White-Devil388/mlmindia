@@ -176,7 +176,7 @@ export default function App() {
             <ContactPage onGoHome={(hash) => navigate("home", hash)} />
           ) : (
             <>
-              {s.hero !== false && <Hero />}
+              {s.hero !== false ? <Hero /> : <h1 className="sr-only">MLM INDIA - Best MLM Software Company in India</h1>}
               {s.features !== false && <Features />}
               {s.whyBest !== false && <WhyBest />}
               {s.clients !== false && <Clients />}

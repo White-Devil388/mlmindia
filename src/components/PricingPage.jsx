@@ -23,7 +23,7 @@ export default function PricingPage({ onGoHome }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            Pricing Plans
+            <span className="sr-only">MLM Software </span>Pricing Plans
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}

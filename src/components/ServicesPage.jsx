@@ -19,7 +19,7 @@ export default function ServicesPage({ onGoHome }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            SERVICES
+            <span className="sr-only">MLM Software </span>SERVICES
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}

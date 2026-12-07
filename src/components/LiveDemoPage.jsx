@@ -53,7 +53,7 @@ export default function LiveDemoPage({ onGoHome }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            Live Demo
+            <span className="sr-only">MLM Software </span>Live Demo
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
