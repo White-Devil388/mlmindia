@@ -6,11 +6,11 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          "vendor-react": ["react", "react-dom"],
-          "vendor-motion": ["framer-motion"],
-          "vendor-gsap": ["gsap", "lenis"],
-          "vendor-icons": ["react-icons"],
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (id.includes("gsap") || id.includes("lenis")) return "vendor-gsap";
+          if (id.includes("react-icons")) return "vendor-icons";
+          return "vendor";
         },
       },
     },
