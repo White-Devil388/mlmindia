@@ -17,15 +17,15 @@ export const site = {
 };
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "MLM Plans", href: "#plans" },
-  { label: "Services", href: "#services" },
-  { label: "Live Demo", href: "#live-demo" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Integrations", href: "#integrations" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Blog", href: "#blog" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "MLM Plans", href: "/mlm-plans" },
+  { label: "Services", href: "/services" },
+  { label: "Live Demo", href: "/live-demo" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Integrations", href: "/integrations" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const hero = {

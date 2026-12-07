@@ -43,6 +43,24 @@ function RouteFallback() {
 
 const ADMIN_ROUTE = "/admin-mlm";
 
+const PAGE_PATHS = {
+  home: "/",
+  plans: "/mlm-plans",
+  services: "/services",
+  demo: "/live-demo",
+  pricing: "/pricing",
+  integrations: "/integrations",
+  faq: "/faq",
+  blog: "/blog",
+  contact: "/contact",
+};
+
+function getPageFromUrl() {
+  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  const match = Object.entries(PAGE_PATHS).find(([, p]) => p !== "/" && path.endsWith(p));
+  return match ? match[0] : "home";
+}
+
 function isHiddenAdminUrl() {
   const path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
   const hash = window.location.hash.replace(/\/+$/, "").toLowerCase();
@@ -52,14 +70,17 @@ function isHiddenAdminUrl() {
 export default function App() {
   const [ready, setReady] = useState(false);
   const [isAdmin, setIsAdmin] = useState(isHiddenAdminUrl);
-  const [page, setPage] = useState("home");
+  const [page, setPage] = useState(getPageFromUrl);
   const cfg = useSiteConfig();
   const s = cfg.sections;
   const done = useCallback(() => setReady(true), []);
   useSmoothScroll();
 
   useEffect(() => {
-    const syncRoute = () => setIsAdmin(isHiddenAdminUrl());
+    const syncRoute = () => {
+      setIsAdmin(isHiddenAdminUrl());
+      setPage(getPageFromUrl());
+    };
     window.addEventListener("popstate", syncRoute);
     window.addEventListener("hashchange", syncRoute);
     return () => {
@@ -83,6 +104,10 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((nextPage, hash) => {
+    const targetPath = PAGE_PATHS[nextPage] || "/";
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, "", targetPath);
+    }
     setPage(nextPage);
     if (!hash || hash.length <= 1 || hash === "#home") {
       scrollTopImmediate();
