@@ -39,7 +39,9 @@ function RouteFallback() {
 const ADMIN_ROUTE = "/admin-mlm";
 
 function isHiddenAdminUrl() {
-  return window.location.pathname === ADMIN_ROUTE || window.location.hash === `#${ADMIN_ROUTE}`;
+  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+  const hash = window.location.hash.replace(/\/+$/, "").toLowerCase();
+  return path.endsWith(ADMIN_ROUTE) || hash === `#${ADMIN_ROUTE}` || hash === "#admin-mlm";
 }
 
 export default function App() {
